@@ -1,0 +1,96 @@
+{
+    "nav": {
+        "dashboard": "لوحة التحكم",
+        "patients": "المرضى",
+        "appointments": "المواعيد",
+        "payments": "المدفوعات",
+        "settings": "الإعدادات",
+        "logout": "تسجيل الخروج"
+    },
+    "auth": {
+        "login": "تسجيل الدخول",
+        "email": "البريد الإلكتروني",
+        "password": "كلمة المرور",
+        "loginButton": "دخول",
+        "loginError": "بيانات الدخول غير صحيحة"
+    },
+    "dashboard": {
+        "title": "لوحة التحكم",
+        "totalPatients": "إجمالي المرضى",
+        "todayAppointments": "مواعيد اليوم",
+        "monthlyRevenue": "إيرادات الشهر",
+        "pendingPayments": "مدفوعات معلقة"
+    },
+    "patients": {
+        "title": "المرضى",
+        "addNew": "إضافة مريض",
+        "search": "بحث عن مريض...",
+        "name": "الاسم",
+        "phone": "الهاتف",
+        "gender": "النوع",
+        "male": "ذكر",
+        "female": "أنثى",
+        "dateOfBirth": "تاريخ الميلاد",
+        "medicalNotes": "ملاحظات طبية",
+        "created": "تم إضافة المريض بنجاح",
+        "updated": "تم تحديث بيانات المريض",
+        "deleted": "تم حذف المريض",
+        "import": "استيراد من Excel"
+    },
+    "visits": {
+        "title": "الزيارات",
+        "addNew": "إضافة زيارة",
+        "diagnosis": "التشخيص",
+        "treatment": "العلاج",
+        "notes": "ملاحظات",
+        "followUp": "موعد المتابعة",
+        "cost": "التكلفة",
+        "amountPaid": "المبلغ المدفوع"
+    },
+    "appointments": {
+        "title": "المواعيد",
+        "addNew": "إضافة موعد",
+        "date": "التاريخ",
+        "startTime": "وقت البدء",
+        "endTime": "وقت الانتهاء",
+        "status": "الحالة",
+        "scheduled": "مُجدول",
+        "completed": "مكتمل",
+        "cancelled": "ملغي"
+    },
+    "payments": {
+        "title": "المدفوعات",
+        "addNew": "إضافة دفعة",
+        "cost": "التكلفة",
+        "amountPaid": "المبلغ المدفوع",
+        "remaining": "المتبقي"
+    },
+    "portal": {
+        "title": "بوابة المريض",
+        "welcome": "مرحباً بك في بوابة المريض"
+    },
+    "settings": {
+        "title": "الإعدادات",
+        "clinicName": "اسم العيادة",
+        "language": "اللغة",
+        "theme": "المظهر",
+        "dark": "داكن",
+        "light": "فاتح"
+    },
+    "common": {
+        "save": "حفظ",
+        "cancel": "إلغاء",
+        "delete": "حذف",
+        "edit": "تعديل",
+        "loading": "جاري التحميل...",
+        "noData": "لا توجد بيانات",
+        "confirm": "تأكيد",
+        "actions": "إجراءات"
+    },
+    "errors": {
+        "generic": "حدث خطأ، يرجى المحاولة مرة أخرى",
+        "createFailed": "فشل في الإنشاء",
+        "updateFailed": "فشل في التحديث",
+        "deleteFailed": "فشل في الحذف"
+    }
+}

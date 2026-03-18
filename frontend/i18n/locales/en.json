@@ -1,0 +1,96 @@
+{
+    "nav": {
+        "dashboard": "Dashboard",
+        "patients": "Patients",
+        "appointments": "Appointments",
+        "payments": "Payments",
+        "settings": "Settings",
+        "logout": "Logout"
+    },
+    "auth": {
+        "login": "Login",
+        "email": "Email",
+        "password": "Password",
+        "loginButton": "Sign In",
+        "loginError": "Invalid credentials"
+    },
+    "dashboard": {
+        "title": "Dashboard",
+        "totalPatients": "Total Patients",
+        "todayAppointments": "Today's Appointments",
+        "monthlyRevenue": "Monthly Revenue",
+        "pendingPayments": "Pending Payments"
+    },
+    "patients": {
+        "title": "Patients",
+        "addNew": "Add Patient",
+        "search": "Search patients...",
+        "name": "Name",
+        "phone": "Phone",
+        "gender": "Gender",
+        "male": "Male",
+        "female": "Female",
+        "dateOfBirth": "Date of Birth",
+        "medicalNotes": "Medical Notes",
+        "created": "Patient created successfully",
+        "updated": "Patient updated successfully",
+        "deleted": "Patient deleted",
+        "import": "Import from Excel"
+    },
+    "visits": {
+        "title": "Visits",
+        "addNew": "Add Visit",
+        "diagnosis": "Diagnosis",
+        "treatment": "Treatment",
+        "notes": "Notes",
+        "followUp": "Follow-up Date",
+        "cost": "Cost",
+        "amountPaid": "Amount Paid"
+    },
+    "appointments": {
+        "title": "Appointments",
+        "addNew": "Add Appointment",
+        "date": "Date",
+        "startTime": "Start Time",
+        "endTime": "End Time",
+        "status": "Status",
+        "scheduled": "Scheduled",
+        "completed": "Completed",
+        "cancelled": "Cancelled"
+    },
+    "payments": {
+        "title": "Payments",
+        "addNew": "Add Payment",
+        "cost": "Cost",
+        "amountPaid": "Amount Paid",
+        "remaining": "Remaining"
+    },
+    "portal": {
+        "title": "Patient Portal",
+        "welcome": "Welcome to your Patient Portal"
+    },
+    "settings": {
+        "title": "Settings",
+        "clinicName": "Clinic Name",
+        "language": "Language",
+        "theme": "Theme",
+        "dark": "Dark",
+        "light": "Light"
+    },
+    "common": {
+        "save": "Save",
+        "cancel": "Cancel",
+        "delete": "Delete",
+        "edit": "Edit",
+        "loading": "Loading...",
+        "noData": "No data available",
+        "confirm": "Confirm",
+        "actions": "Actions"
+    },
+    "errors": {
+        "generic": "Something went wrong, please try again",
+        "createFailed": "Failed to create",
+        "updateFailed": "Failed to update",
+        "deleteFailed": "Failed to delete"
+    }
+}

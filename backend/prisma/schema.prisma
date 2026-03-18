@@ -1,0 +1,138 @@
+// Dentra — Dental Clinic Management SaaS
+// Prisma 7 schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Enums ───────────────────────────────────────────
+
+enum Role {
+  DOCTOR
+  SECRETARY
+}
+
+enum AppointmentStatus {
+  SCHEDULED
+  COMPLETED
+  CANCELLED
+}
+
+enum PatientStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+enum Gender {
+  MALE
+  FEMALE
+}
+
+// ─── Models ──────────────────────────────────────────
+
+model Clinic {
+  id        String   @id @default(uuid())
+  name      String
+  address   String?
+  phone     String?
+  createdAt DateTime @default(now())
+
+  users    User[]
+  patients Patient[]
+}
+
+model User {
+  id       String @id @default(uuid())
+  clinicId String
+  name     String
+  email    String @unique
+  password String
+  role     Role
+
+  clinic Clinic @relation(fields: [clinicId], references: [id])
+
+  @@index([clinicId])
+}
+
+model Patient {
+  id           String        @id @default(uuid())
+  clinicId     String
+  fullName     String
+  phone        String
+  gender       Gender
+  dateOfBirth  DateTime?
+  medicalNotes String?
+  status       PatientStatus @default(ACTIVE)
+  createdAt    DateTime      @default(now())
+
+  clinic       Clinic         @relation(fields: [clinicId], references: [id])
+  visits       Visit[]
+  appointments Appointment[]
+  payments     Payment[]
+  portalToken  PatientToken?
+
+  @@index([clinicId])
+  @@index([clinicId, fullName])
+  @@index([clinicId, phone])
+}
+
+model Visit {
+  id           String    @id @default(uuid())
+  patientId    String
+  diagnosis    String
+  treatment    String
+  notes        String?
+  followUpDate DateTime?
+  cost         Float     @default(0)
+  amountPaid   Float     @default(0)
+  createdAt    DateTime  @default(now())
+
+  patient  Patient   @relation(fields: [patientId], references: [id])
+  payments Payment[]
+
+  @@index([patientId])
+}
+
+model Appointment {
+  id        String            @id @default(uuid())
+  patientId String
+  date      DateTime
+  startTime String
+  endTime   String
+  notes     String?
+  status    AppointmentStatus @default(SCHEDULED)
+
+  patient Patient @relation(fields: [patientId], references: [id])
+
+  @@index([patientId])
+  @@index([date])
+}
+
+model Payment {
+  id         String   @id @default(uuid())
+  patientId  String
+  visitId    String?
+  cost       Float
+  amountPaid Float
+  remaining  Float
+  notes      String?
+  date       DateTime @default(now())
+
+  patient Patient @relation(fields: [patientId], references: [id])
+  visit   Visit?  @relation(fields: [visitId], references: [id])
+
+  @@index([patientId])
+}
+
+model PatientToken {
+  id        String @id @default(uuid())
+  patientId String @unique
+  token     String @unique @default(uuid())
+
+  patient Patient @relation(fields: [patientId], references: [id])
+}
