@@ -16,12 +16,13 @@ export default defineNuxtConfig({
   // i18n — Bilingual AR + EN with RTL
   i18n: {
     locales: [
-      { code: 'ar', name: 'العربية', dir: 'rtl', file: 'ar.json' },
-      { code: 'en', name: 'English', dir: 'ltr', file: 'en.json' },
+      { code: 'ar', language: 'ar-EG', name: 'العربية', dir: 'rtl', file: 'ar.json' },
+      { code: 'en', language: 'en-US', name: 'English', dir: 'ltr', file: 'en.json' },
     ],
     defaultLocale: 'ar',
     langDir: 'locales/',
     strategy: 'prefix_except_default',
+    baseUrl: process.env.NUXT_PUBLIC_APP_URL || 'http://localhost:3000',
     vueI18n: './i18n.config.ts',
   },
 
@@ -42,6 +43,26 @@ export default defineNuxtConfig({
     apiUrl: process.env.NUXT_API_URL || 'http://localhost:4000',
     public: {
       appUrl: process.env.NUXT_PUBLIC_APP_URL || 'http://localhost:3000',
+    },
+  },
+
+  // Inline script to prevent dark-mode FOUC (runs before first paint)
+  app: {
+    head: {
+      link: [
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap',
+        },
+      ],
+      script: [
+        {
+          innerHTML: `(function(){try{var t=localStorage.getItem('dentra_theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}})()`,
+          type: 'text/javascript',
+        },
+      ],
     },
   },
 

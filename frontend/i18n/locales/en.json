@@ -9,10 +9,13 @@
     },
     "auth": {
         "login": "Login",
+        "welcome": "Welcome Back",
+        "subtitle": "Sign in to manage your clinic",
         "email": "Email",
         "password": "Password",
         "loginButton": "Sign In",
-        "loginError": "Invalid credentials"
+        "loginError": "Invalid credentials",
+        "brandTagline": "Dental Clinic Management System"
     },
     "dashboard": {
         "title": "Dashboard",

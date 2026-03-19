@@ -1,8 +1,13 @@
+<script setup lang="ts">
+definePageMeta({ layout: false });
+
+const { isLoggedIn, loadFromStorage } = useAuth();
+const localePath = useLocalePath();
+loadFromStorage();
+
+await navigateTo(localePath(isLoggedIn.value ? '/dashboard' : '/login'), { replace: true });
+</script>
+
 <template>
-  <div class="flex min-h-screen items-center justify-center">
-    <div class="text-center">
-      <h1 class="text-3xl font-bold text-primary">Dentra</h1>
-      <p class="mt-2 text-muted-foreground">{{ $t('dashboard.title') }}</p>
-    </div>
-  </div>
+    <div />
 </template>
