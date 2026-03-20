@@ -28,4 +28,4 @@ import { AuthModule } from './auth/auth.module.js';
     },
   ],
 })
-export class AppModule { }
+export class AppModule {}

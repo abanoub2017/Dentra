@@ -35,4 +35,4 @@ async function bootstrap() {
   await app.listen(port);
   console.log(`Dentra backend running on http://localhost:${port}`);
 }
-bootstrap();
+void bootstrap();

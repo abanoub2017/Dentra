@@ -9,111 +9,111 @@ import { JwtPayload } from './decorators/current-user.decorator.js';
 
 @Injectable()
 export class AuthService {
-    constructor(
-        private prisma: PrismaService,
-        private jwtService: JwtService,
-        private configService: ConfigService,
-    ) { }
+  constructor(
+    private prisma: PrismaService,
+    private jwtService: JwtService,
+    private configService: ConfigService,
+  ) {}
 
-    async login(dto: LoginDto) {
-        const user = await this.prisma.user.findUnique({
-            where: { email: dto.email },
-        });
+  async login(dto: LoginDto) {
+    const user = await this.prisma.user.findUnique({
+      where: { email: dto.email },
+    });
 
-        if (!user) {
-            throw new UnauthorizedException('Invalid credentials');
-        }
-
-        const isPasswordValid = await bcrypt.compare(dto.password, user.password);
-
-        if (!isPasswordValid) {
-            throw new UnauthorizedException('Invalid credentials');
-        }
-
-        const payload: JwtPayload = {
-            sub: user.id,
-            email: user.email,
-            role: user.role,
-            clinicId: user.clinicId,
-        };
-
-        const [accessToken, refreshToken] = await Promise.all([
-            this.jwtService.signAsync(payload, {
-                secret: this.configService.get<string>('JWT_SECRET'),
-                expiresIn: '15m',
-            }),
-            this.jwtService.signAsync(payload, {
-                secret: this.configService.get<string>('JWT_REFRESH_SECRET'),
-                expiresIn: '7d',
-            }),
-        ]);
-
-        return {
-            accessToken,
-            refreshToken,
-            user: {
-                id: user.id,
-                name: user.name,
-                email: user.email,
-                role: user.role,
-                clinicId: user.clinicId,
-            },
-        };
+    if (!user) {
+      throw new UnauthorizedException('Invalid credentials');
     }
 
-    async refresh(dto: RefreshTokenDto) {
-        try {
-            const payload: JwtPayload = await this.jwtService.verifyAsync(
-                dto.refreshToken,
-                {
-                    secret: this.configService.get<string>('JWT_REFRESH_SECRET'),
-                },
-            );
+    const isPasswordValid = await bcrypt.compare(dto.password, user.password);
 
-            // Verify user still exists
-            const user = await this.prisma.user.findUnique({
-                where: { id: payload.sub },
-            });
-
-            if (!user) {
-                throw new UnauthorizedException('User no longer exists');
-            }
-
-            const newPayload: JwtPayload = {
-                sub: user.id,
-                email: user.email,
-                role: user.role,
-                clinicId: user.clinicId,
-            };
-
-            const accessToken = await this.jwtService.signAsync(newPayload, {
-                secret: this.configService.get<string>('JWT_SECRET'),
-                expiresIn: '15m',
-            });
-
-            return { accessToken };
-        } catch {
-            throw new UnauthorizedException('Invalid or expired refresh token');
-        }
+    if (!isPasswordValid) {
+      throw new UnauthorizedException('Invalid credentials');
     }
 
-    async getProfile(userId: string, clinicId: string) {
-        const user = await this.prisma.user.findUnique({
-            where: { id: userId },
-            select: {
-                id: true,
-                name: true,
-                email: true,
-                role: true,
-                clinicId: true,
-                clinic: { select: { name: true } },
-            },
-        });
+    const payload: JwtPayload = {
+      sub: user.id,
+      email: user.email,
+      role: user.role,
+      clinicId: user.clinicId,
+    };
 
-        if (!user || user.clinicId !== clinicId) {
-            throw new UnauthorizedException('User not found');
-        }
+    const [accessToken, refreshToken] = await Promise.all([
+      this.jwtService.signAsync(payload, {
+        secret: this.configService.get<string>('JWT_SECRET'),
+        expiresIn: '15m',
+      }),
+      this.jwtService.signAsync(payload, {
+        secret: this.configService.get<string>('JWT_REFRESH_SECRET'),
+        expiresIn: '7d',
+      }),
+    ]);
 
-        return user;
+    return {
+      accessToken,
+      refreshToken,
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        clinicId: user.clinicId,
+      },
+    };
+  }
+
+  async refresh(dto: RefreshTokenDto) {
+    try {
+      const payload: JwtPayload = await this.jwtService.verifyAsync(
+        dto.refreshToken,
+        {
+          secret: this.configService.get<string>('JWT_REFRESH_SECRET'),
+        },
+      );
+
+      // Verify user still exists
+      const user = await this.prisma.user.findUnique({
+        where: { id: payload.sub },
+      });
+
+      if (!user) {
+        throw new UnauthorizedException('User no longer exists');
+      }
+
+      const newPayload: JwtPayload = {
+        sub: user.id,
+        email: user.email,
+        role: user.role,
+        clinicId: user.clinicId,
+      };
+
+      const accessToken = await this.jwtService.signAsync(newPayload, {
+        secret: this.configService.get<string>('JWT_SECRET'),
+        expiresIn: '15m',
+      });
+
+      return { accessToken };
+    } catch {
+      throw new UnauthorizedException('Invalid or expired refresh token');
     }
+  }
+
+  async getProfile(userId: string, clinicId: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        clinicId: true,
+        clinic: { select: { name: true } },
+      },
+    });
+
+    if (!user || user.clinicId !== clinicId) {
+      throw new UnauthorizedException('User not found');
+    }
+
+    return user;
+  }
 }
