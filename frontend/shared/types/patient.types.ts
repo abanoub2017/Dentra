@@ -3,6 +3,7 @@ import type { Appointment } from './appointment.types';
 import type { Payment } from './payment.types';
 
 export type Gender = 'MALE' | 'FEMALE';
+export type Religion = 'CHRISTIAN' | 'MUSLIM';
 export type PatientStatus = 'ACTIVE' | 'ARCHIVED';
 
 export interface Patient {
@@ -12,6 +13,8 @@ export interface Patient {
     phone: string;
     gender: Gender;
     dateOfBirth?: string;
+    age?: number;
+    religion?: Religion;
     medicalNotes?: string;
     status: PatientStatus;
     createdAt: string;
@@ -29,6 +32,8 @@ export interface CreatePatientDto {
     phone: string;
     gender: Gender;
     dateOfBirth?: string;
+    age?: number;
+    religion?: Religion;
     medicalNotes?: string;
 }
 

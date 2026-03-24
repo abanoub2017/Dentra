@@ -1,12 +1,15 @@
 import {
   IsDateString,
   IsEnum,
+  IsInt,
   IsNotEmpty,
   IsOptional,
   IsString,
+  Max,
   MaxLength,
+  Min,
 } from 'class-validator';
-import { Gender } from '../../generated/prisma/client.js';
+import { Gender, Religion } from '../../generated/prisma/client.js';
 
 export class CreatePatientDto {
   @IsString({ message: 'Full name must be a string' })
@@ -25,6 +28,16 @@ export class CreatePatientDto {
   @IsDateString({}, { message: 'Invalid date format' })
   @IsOptional()
   dateOfBirth?: string;
+
+  @IsInt({ message: 'Age must be an integer' })
+  @Min(0, { message: 'Age must be at least 0' })
+  @Max(150, { message: 'Age must not exceed 150' })
+  @IsOptional()
+  age?: number;
+
+  @IsEnum(Religion, { message: 'Religion must be CHRISTIAN or MUSLIM' })
+  @IsOptional()
+  religion?: Religion;
 
   @IsString({ message: 'Medical notes must be a string' })
   @IsOptional()

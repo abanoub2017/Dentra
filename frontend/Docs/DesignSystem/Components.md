@@ -118,6 +118,7 @@ Every list/table must have an empty state when no data exists:
 7. **Dropdown/Select hover must use primary color** — all interactive list items (`DropdownMenuItem`, `SelectItem`, etc.) must use `focus:bg-primary/10 focus:text-primary` for hover/focus states. Never use `focus:bg-accent` (green) — the accent color is reserved for highlights, not interactive hover states
 8. Error states: use `<Alert variant="destructive">` with clear error messages
 9. **No physical CSS positioning** — never use `right-*`, `left-*`, `text-left`, `text-right` in any component. Always use logical properties: `end-*`, `start-*`, `text-start`, `text-end`. Example: Dialog close button uses `end-4` not `right-4`
-10. **LTR-only fields (phone, etc.)** — set `dir="ltr"` on the wrapper element (`<div class="relative" dir="ltr">`), not on the `<Input>` itself. This ensures icon positioning (`start-3`) and input padding (`ps-9`) both resolve to the same physical side
+10. **No `dir` overrides on inputs** — never add `dir="ltr"` or `dir="auto"` on inputs or their wrappers. Phone numbers and digits render correctly in RTL naturally. The global `<html dir>` handles everything
 11. **No physical padding/margin** — never use `pr-*`, `pl-*`, `mr-*`, `ml-*`. Use logical properties: `pe-*`, `ps-*`, `me-*`, `ms-*`. These auto-adapt to RTL/LTR direction
 12. **Zod validation messages must be i18n-translated** — use `computed()` to wrap the schema and `t()` for messages. Never hardcode English strings like `{ message: 'Required' }`
+13. **Portal-based components need explicit `dir`** — Select, Popover, and Dialog portals teleport content to `<body>` which may lose the RTL direction. Always bind `:dir` on the content element using locale from `useI18n()`

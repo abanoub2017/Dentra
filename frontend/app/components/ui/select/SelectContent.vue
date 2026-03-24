@@ -15,10 +15,10 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const attrs = useAttrs()
+const { locale } = useI18n()
 
 const dir = computed(() => {
-  return document.documentElement.getAttribute('dir') || 'ltr'
+  return locale.value === 'ar' ? 'rtl' : 'ltr'
 })
 
 const props = withDefaults(

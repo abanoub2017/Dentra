@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { Patient, CreatePatientDto, Gender } from '~/shared/types/patient.types';
+import type { Patient, CreatePatientDto, Gender, Religion } from '~/shared/types/patient.types';
 import type { DateValue } from '@internationalized/date';
 import { CalendarDate, getLocalTimeZone, today, parseDate } from '@internationalized/date';
 import { toTypedSchema } from '@vee-validate/zod';
 import { useForm } from 'vee-validate';
 import { z } from 'zod';
-import { Loader2, User, Phone, UserPlus, Pencil, CalendarIcon } from 'lucide-vue-next';
+import { Loader2, User, Phone, UserPlus, Pencil, CalendarIcon, Hash } from 'lucide-vue-next';
 import { toDate } from 'reka-ui/date';
 import { cn } from '@/lib/utils';
 
@@ -31,6 +31,8 @@ const formSchema = computed(() => toTypedSchema(z.object({
     phone: z.string().min(1, { message: t('errors.requiredFields') }),
     gender: z.enum(['MALE', 'FEMALE']).default('MALE'),
     dateOfBirth: z.string().optional(),
+    age: z.coerce.number().int().min(0).max(150).optional(),
+    religion: z.enum(['CHRISTIAN', 'MUSLIM']).optional(),
     medicalNotes: z.string().optional(),
 })));
 
@@ -41,6 +43,8 @@ const { handleSubmit, resetForm, setValues } = useForm({
         phone: '',
         gender: 'MALE' as Gender,
         dateOfBirth: '',
+        age: undefined as number | undefined,
+        religion: undefined as Religion | undefined,
         medicalNotes: '',
     },
 });
@@ -66,6 +70,8 @@ watch(() => props.open, (open) => {
             phone: props.patient.phone,
             gender: props.patient.gender,
             dateOfBirth: props.patient.dateOfBirth ? props.patient.dateOfBirth.slice(0, 10) : '',
+            age: props.patient.age ?? undefined,
+            religion: props.patient.religion ?? undefined,
             medicalNotes: props.patient.medicalNotes ?? '',
         });
         dateValue.value = stringToDate(props.patient.dateOfBirth?.slice(0, 10) ?? '');
@@ -84,6 +90,8 @@ const onSubmit = handleSubmit(async (values) => {
             phone: values.phone.trim(),
             gender: values.gender as Gender,
             ...(values.dateOfBirth && { dateOfBirth: values.dateOfBirth }),
+            ...(values.age != null && { age: values.age }),
+            ...(values.religion && { religion: values.religion as Religion }),
             ...(values.medicalNotes?.trim() && { medicalNotes: values.medicalNotes.trim() }),
         };
 
@@ -164,8 +172,8 @@ const onSubmit = handleSubmit(async (values) => {
                                     <div class="relative">
                                         <Phone
                                             class="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground pointer-events-none" />
-                                        <Input type="tel" class="ps-9"
-                                            :placeholder="t('patients.phonePlaceholder')" v-bind="componentField" />
+                                        <Input type="tel" class="ps-9" :placeholder="t('patients.phonePlaceholder')"
+                                            v-bind="componentField" />
                                     </div>
                                 </FormControl>
                                 <FormMessage />
@@ -210,7 +218,7 @@ const onSubmit = handleSubmit(async (values) => {
                                 </PopoverTrigger>
                                 <PopoverContent class="w-auto p-0" align="start">
                                     <Calendar :model-value="dateValue" :max-value="today(getLocalTimeZone())"
-                                        initial-focus @update:model-value="(v: DateValue | undefined) => {
+                                        layout="month-and-year" initial-focus @update:model-value="(v: DateValue | undefined) => {
                                             dateValue = v;
                                             setValue(dateToString(v));
                                         }" />
@@ -219,6 +227,42 @@ const onSubmit = handleSubmit(async (values) => {
                             <FormMessage />
                         </FormItem>
                     </FormField>
+
+                    <!-- Age + Religion -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <FormField v-slot="{ componentField }" name="age">
+                            <FormItem>
+                                <FormLabel>{{ t('patients.age') }}</FormLabel>
+                                <FormControl>
+                                    <div class="relative">
+                                        <Hash
+                                            class="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground pointer-events-none" />
+                                        <Input type="number" class="ps-9" min="0" max="150"
+                                            :placeholder="t('patients.agePlaceholder')" v-bind="componentField" />
+                                    </div>
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                        </FormField>
+
+                        <FormField v-slot="{ componentField }" name="religion">
+                            <FormItem>
+                                <FormLabel>{{ t('patients.religion') }}</FormLabel>
+                                <Select v-bind="componentField">
+                                    <FormControl>
+                                        <SelectTrigger class="w-full">
+                                            <SelectValue />
+                                        </SelectTrigger>
+                                    </FormControl>
+                                    <SelectContent>
+                                        <SelectItem value="CHRISTIAN">{{ t('patients.christian') }}</SelectItem>
+                                        <SelectItem value="MUSLIM">{{ t('patients.muslim') }}</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                                <FormMessage />
+                            </FormItem>
+                        </FormField>
+                    </div>
 
                     <!-- Medical Notes -->
                     <FormField v-slot="{ componentField }" name="medicalNotes">

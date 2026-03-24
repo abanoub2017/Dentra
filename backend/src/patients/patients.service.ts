@@ -11,7 +11,7 @@ export class PatientsService {
   constructor(
     private prisma: PrismaService,
     private configService: ConfigService,
-  ) {}
+  ) { }
 
   async findAll(clinicId: string, query: QueryPatientsDto) {
     const { search, status, page = 1, limit = 20 } = query;
@@ -78,6 +78,8 @@ export class PatientsService {
         phone: dto.phone,
         gender: dto.gender,
         dateOfBirth: dto.dateOfBirth ? new Date(dto.dateOfBirth) : null,
+        age: dto.age ?? null,
+        religion: dto.religion ?? null,
         medicalNotes: dto.medicalNotes ?? null,
         portalToken: {
           create: {},
@@ -116,6 +118,8 @@ export class PatientsService {
         ...(dto.dateOfBirth !== undefined && {
           dateOfBirth: dto.dateOfBirth ? new Date(dto.dateOfBirth) : null,
         }),
+        ...(dto.age !== undefined && { age: dto.age }),
+        ...(dto.religion !== undefined && { religion: dto.religion }),
         ...(dto.medicalNotes !== undefined && {
           medicalNotes: dto.medicalNotes,
         }),

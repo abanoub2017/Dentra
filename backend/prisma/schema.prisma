@@ -33,6 +33,11 @@ enum Gender {
   FEMALE
 }
 
+enum Religion {
+  CHRISTIAN
+  MUSLIM
+}
+
 // ─── Models ──────────────────────────────────────────
 
 model Clinic {
@@ -66,6 +71,8 @@ model Patient {
   phone        String
   gender       Gender
   dateOfBirth  DateTime?
+  age          Int?
+  religion     Religion?
   medicalNotes String?
   status       PatientStatus @default(ACTIVE)
   createdAt    DateTime      @default(now())

@@ -110,3 +110,10 @@
     --sidebar-border: #1E2F45;
     --sidebar-ring: #4A9AE0;
 }
+
+
+/* RTL Support */
+html[dir="rtl"] button[dir="ltr"],
+html[dir="rtl"] div[role="presentation"] {
+    direction: rtl;
+}
