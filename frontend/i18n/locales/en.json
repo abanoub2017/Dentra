@@ -38,7 +38,37 @@
         "created": "Patient created successfully",
         "updated": "Patient updated successfully",
         "deleted": "Patient deleted",
-        "import": "Import from Excel"
+        "import": "Import from Excel",
+        "status": "Status",
+        "active": "Active",
+        "archived": "Archived",
+        "all": "All",
+        "noPatients": "No patients found",
+        "viewProfile": "View Profile",
+        "editPatient": "Edit Patient",
+        "archivePatient": "Archive Patient",
+        "confirmArchive": "Are you sure you want to archive this patient?",
+        "back": "Back to Patients",
+        "overview": "Overview",
+        "qrCode": "QR Code",
+        "downloadQr": "Download QR",
+        "portalLink": "Portal Link",
+        "copyLink": "Copy Link",
+        "linkCopied": "Link copied!",
+        "age": "years",
+        "totalCount": "{count} patient | {count} patients",
+        "previous": "Previous",
+        "next": "Next",
+        "confirmArchiveTitle": "Archive Patient",
+        "confirmArchiveDescription": "Are you sure you want to archive this patient? This action can be reversed later.",
+        "formDescription": "Fill in the patient information below",
+        "personalInfo": "Personal Information",
+        "medicalInfo": "Medical Information",
+        "namePlaceholder": "Enter full name",
+        "phonePlaceholder": "e.g. 01012345678",
+        "medicalNotesPlaceholder": "Add any relevant medical notes...",
+        "pageDescription": "Manage your clinic's patient records",
+        "emptyDescription": "Get started by adding your first patient"
     },
     "visits": {
         "title": "Visits",
@@ -66,7 +96,8 @@
         "addNew": "Add Payment",
         "cost": "Cost",
         "amountPaid": "Amount Paid",
-        "remaining": "Remaining"
+        "remaining": "Remaining",
+        "currency": "EGP"
     },
     "portal": {
         "title": "Patient Portal",
@@ -94,6 +125,7 @@
         "generic": "Something went wrong, please try again",
         "createFailed": "Failed to create",
         "updateFailed": "Failed to update",
-        "deleteFailed": "Failed to delete"
+        "deleteFailed": "Failed to delete",
+        "requiredFields": "Please fill in all required fields"
     }
 }

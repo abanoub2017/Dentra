@@ -1,6 +1,6 @@
 # Phase 4 — Visits & Payments
 
-**Status:** ⬜ Not Started  
+**Status:** 🔵 In Progress
 **Depends on:** Phase 3 (Patient Management)
 
 ---
@@ -13,19 +13,19 @@ Build the visit/treatment recording system and payment tracking. Visits optional
 
 ### Backend
 
-- [ ] Create `VisitsModule` (module, controller, service)
-- [ ] `POST /visits` — create visit + optional auto-create Payment
-- [ ] `GET /visits/patient/:patientId` — list visits for patient
-- [ ] `GET /visits/:id` — single visit
-- [ ] `PATCH /visits/:id` — update visit
-- [ ] Create `CreateVisitDto` (patientId, diagnosis, treatment, notes, followUpDate, cost, amountPaid)
-- [ ] Auto-calculate `remaining = cost - amountPaid` in Payment
-- [ ] Create `PaymentsModule` (module, controller, service)
-- [ ] `GET /payments` — list payments (filter by patient, date range, status)
-- [ ] `POST /payments` — record payment
-- [ ] `PATCH /payments/:id` — update payment
-- [ ] `GET /payments/summary` — { totalBilled, totalCollected, totalOutstanding }
-- [ ] All queries scoped to clinicId
+- [x] Create `VisitsModule` (module, controller, service)
+- [x] `POST /visits` — create visit + optional auto-create Payment
+- [x] `GET /visits/patient/:patientId` — list visits for patient
+- [x] `GET /visits/:id` — single visit
+- [x] `PATCH /visits/:id` — update visit
+- [x] Create `CreateVisitDto` (patientId, diagnosis, treatment, notes, followUpDate, cost, amountPaid)
+- [x] Auto-calculate `remaining = cost - amountPaid` in Payment
+- [x] Create `PaymentsModule` (module, controller, service)
+- [x] `GET /payments` — list payments (filter by patient, date range, status)
+- [x] `POST /payments` — record payment
+- [x] `PATCH /payments/:id` — update payment
+- [x] `GET /payments/summary` — { totalBilled, totalCollected, totalOutstanding }
+- [x] All queries scoped to clinicId
 
 ### Frontend
 
@@ -82,4 +82,9 @@ Doctor can record visits with costs. Payments auto-track remaining balance. Paym
 
 ## Notes
 
-_(Add decisions or issues encountered here)_
+- `Visit` and `Payment` models have no direct `clinicId` — multi-tenant scoping is done via `patient: { clinicId }` in all Prisma queries
+- Auto-payment is created when `cost > 0` on visit creation; linked via `visitId`
+- On visit `PATCH`, the linked payment is synced if `cost` or `amountPaid` changes
+- Payment status (PAID / PARTIAL / UNPAID) is a computed concept — derived from `remaining` and `amountPaid` fields, not stored as an enum
+- `GET /payments/summary` route is declared before `GET /payments/:id` (no `:id` route exists here, but kept as a convention to avoid future conflicts)
+- `amountPaid > cost` guard added in both `VisitsService` and `PaymentsService`

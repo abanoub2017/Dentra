@@ -38,7 +38,37 @@
         "created": "تم إضافة المريض بنجاح",
         "updated": "تم تحديث بيانات المريض",
         "deleted": "تم حذف المريض",
-        "import": "استيراد من Excel"
+        "import": "استيراد من Excel",
+        "status": "الحالة",
+        "active": "نشط",
+        "archived": "مؤرشف",
+        "all": "الكل",
+        "noPatients": "لا يوجد مرضى",
+        "viewProfile": "عرض الملف",
+        "editPatient": "تعديل المريض",
+        "archivePatient": "أرشفة المريض",
+        "confirmArchive": "هل أنت متأكد من أرشفة هذا المريض؟",
+        "back": "العودة للمرضى",
+        "overview": "نظرة عامة",
+        "qrCode": "رمز QR",
+        "downloadQr": "تحميل QR",
+        "portalLink": "رابط البوابة",
+        "copyLink": "نسخ الرابط",
+        "linkCopied": "تم نسخ الرابط!",
+        "age": "سنة",
+        "totalCount": "{count} مريض | {count} مرضى",
+        "previous": "السابق",
+        "next": "التالي",
+        "confirmArchiveTitle": "أرشفة المريض",
+        "confirmArchiveDescription": "هل أنت متأكد من أرشفة هذا المريض؟ يمكن التراجع عن هذا الإجراء لاحقاً.",
+        "formDescription": "أدخل بيانات المريض أدناه",
+        "personalInfo": "المعلومات الشخصية",
+        "medicalInfo": "المعلومات الطبية",
+        "namePlaceholder": "أدخل الاسم بالكامل",
+        "phonePlaceholder": "مثال: 01012345678",
+        "medicalNotesPlaceholder": "أضف أي ملاحظات طبية ذات صلة...",
+        "pageDescription": "إدارة سجلات مرضى العيادة",
+        "emptyDescription": "ابدأ بإضافة أول مريض لديك"
     },
     "visits": {
         "title": "الزيارات",
@@ -66,7 +96,8 @@
         "addNew": "إضافة دفعة",
         "cost": "التكلفة",
         "amountPaid": "المبلغ المدفوع",
-        "remaining": "المتبقي"
+        "remaining": "المتبقي",
+        "currency": "ج.م"
     },
     "portal": {
         "title": "بوابة المريض",
@@ -94,6 +125,7 @@
         "generic": "حدث خطأ، يرجى المحاولة مرة أخرى",
         "createFailed": "فشل في الإنشاء",
         "updateFailed": "فشل في التحديث",
-        "deleteFailed": "فشل في الحذف"
+        "deleteFailed": "فشل في الحذف",
+        "requiredFields": "يرجى ملء جميع الحقول المطلوبة"
     }
 }

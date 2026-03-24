@@ -55,7 +55,10 @@ defineProps<{
                 </svg>
             </button>
             <span class="text-sm font-medium text-foreground">
-                {{ user?.name ?? 'Dentra' }}
+                <ClientOnly fallback-tag="span">
+                    {{ user?.name ?? 'Dentra' }}
+                    <template #fallback>Dentra</template>
+                </ClientOnly>
             </span>
         </div>
 
@@ -69,7 +72,10 @@ defineProps<{
                 <button type="button"
                     class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-primary/10 text-sm font-medium text-primary"
                     :aria-expanded="showMenu" aria-haspopup="true" @click="showMenu = !showMenu">
-                    {{ user?.name?.charAt(0) ?? 'U' }}
+                    <ClientOnly fallback-tag="span">
+                        {{ user?.name?.charAt(0) ?? 'U' }}
+                        <template #fallback>U</template>
+                    </ClientOnly>
                 </button>
 
                 <!-- Dropdown menu -->

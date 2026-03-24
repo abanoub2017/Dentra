@@ -11,10 +11,10 @@ interface NavItem {
 
 const navItems: NavItem[] = [
     { key: 'dashboard', path: '/dashboard', icon: 'home' },
-    { key: 'patients', path: '/patients', icon: 'users' },
-    { key: 'appointments', path: '/appointments', icon: 'calendar' },
-    { key: 'payments', path: '/payments', icon: 'credit-card' },
-    { key: 'settings', path: '/settings', icon: 'settings' },
+    { key: 'patients', path: '/dashboard/patients', icon: 'users' },
+    { key: 'appointments', path: '/dashboard/appointments', icon: 'calendar' },
+    { key: 'payments', path: '/dashboard/payments', icon: 'credit-card' },
+    { key: 'settings', path: '/dashboard/settings', icon: 'settings' },
 ];
 
 const collapsed = ref(false);

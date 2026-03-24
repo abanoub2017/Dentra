@@ -1,6 +1,6 @@
 # Phase 3 — Patient Management
 
-**Status:** ⬜ Not Started  
+**Status:** 🔵 In Progress  
 **Depends on:** Phase 2 (Layout Shell)
 
 ---
@@ -13,15 +13,15 @@ Build the complete patient CRUD system — list, create, view profile, edit, arc
 
 ### Backend
 
-- [ ] Create `PatientsModule` (module, controller, service)
-- [ ] `GET /patients` — list with search (name/phone), filter (status), pagination
-- [ ] `POST /patients` — create patient + auto-generate PatientToken + QR code
-- [ ] `GET /patients/:id` — full patient profile with visits, appointments, payments
-- [ ] `PATCH /patients/:id` — update patient
-- [ ] `DELETE /patients/:id` — archive (set status to ARCHIVED)
-- [ ] Create `CreatePatientDto` and `UpdatePatientDto`
-- [ ] Create `QueryPatientsDto` (search, status, page, limit)
-- [ ] All queries scoped to `clinicId`
+- [x] Create `PatientsModule` (module, controller, service)
+- [x] `GET /patients` — list with search (name/phone), filter (status), pagination
+- [x] `POST /patients` — create patient + auto-generate PatientToken + QR code
+- [x] `GET /patients/:id` — full patient profile with visits, appointments, payments
+- [x] `PATCH /patients/:id` — update patient
+- [x] `DELETE /patients/:id` — archive (set status to ARCHIVED)
+- [x] Create `CreatePatientDto` and `UpdatePatientDto`
+- [x] Create `QueryPatientsDto` (search, status, page, limit)
+- [x] All queries scoped to `clinicId`
 
 ### Frontend
 

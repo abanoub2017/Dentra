@@ -6,6 +6,9 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { PatientsModule } from './patients/patients.module.js';
+import { VisitsModule } from './visits/visits.module.js';
+import { PaymentsModule } from './payments/payments.module.js';
 
 @Module({
   imports: [
@@ -18,6 +21,9 @@ import { AuthModule } from './auth/auth.module.js';
     ]),
     PrismaModule,
     AuthModule,
+    PatientsModule,
+    VisitsModule,
+    PaymentsModule,
   ],
   controllers: [AppController],
   providers: [
