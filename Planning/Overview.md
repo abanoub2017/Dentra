@@ -18,7 +18,7 @@
 | 1     | Authentication     | ✅     | ✅  | ✅  | ✅    |
 | 2     | Layout Shell       | ✅     | ✅  | —   | ⬜    |
 | 3     | Patient Management | 🔵     | ⬜  | ✅  | ⬜    |
-| 4     | Visits & Payments  | ⬜     | ⬜  | ⬜  | ⬜    |
+| 4     | Visits & Payments  | 🔵     | ⬜  | ✅  | ⬜    |
 | 5     | Appointments       | ⬜     | ⬜  | ⬜  | ⬜    |
 | 6     | Dashboard          | ⬜     | ⬜  | ⬜  | ⬜    |
 | 7     | Excel Import       | ⬜     | ⬜  | ⬜  | ⬜    |
