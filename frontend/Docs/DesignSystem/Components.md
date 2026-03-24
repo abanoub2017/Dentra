@@ -113,4 +113,11 @@ Every list/table must have an empty state when no data exists:
 2. Every component must support dark mode and RTL
 3. All text in components must use i18n keys
 4. Loading states: use `<Skeleton />` for initial loads, spinner for actions
-5. Error states: use `<Alert variant="destructive">` with clear error messages
+5. **No `dir="auto"` on inputs** — the global `<html dir>` handles direction; adding `dir="auto"` on individual inputs is unnecessary and can cause inconsistent behavior
+6. **Table text alignment** — use `text-start` / `text-end` in `<TableHead>` and `<TableCell>`, never hardcode `text-right` or `text-left`. `text-start` resolves to `right` in RTL (Arabic) and `left` in LTR (English)
+7. **Dropdown/Select hover must use primary color** — all interactive list items (`DropdownMenuItem`, `SelectItem`, etc.) must use `focus:bg-primary/10 focus:text-primary` for hover/focus states. Never use `focus:bg-accent` (green) — the accent color is reserved for highlights, not interactive hover states
+8. Error states: use `<Alert variant="destructive">` with clear error messages
+9. **No physical CSS positioning** — never use `right-*`, `left-*`, `text-left`, `text-right` in any component. Always use logical properties: `end-*`, `start-*`, `text-start`, `text-end`. Example: Dialog close button uses `end-4` not `right-4`
+10. **LTR-only fields (phone, etc.)** — set `dir="ltr"` on the wrapper element (`<div class="relative" dir="ltr">`), not on the `<Input>` itself. This ensures icon positioning (`start-3`) and input padding (`ps-9`) both resolve to the same physical side
+11. **No physical padding/margin** — never use `pr-*`, `pl-*`, `mr-*`, `ml-*`. Use logical properties: `pe-*`, `ps-*`, `me-*`, `ms-*`. These auto-adapt to RTL/LTR direction
+12. **Zod validation messages must be i18n-translated** — use `computed()` to wrap the schema and `t()` for messages. Never hardcode English strings like `{ message: 'Required' }`

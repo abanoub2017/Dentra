@@ -64,3 +64,10 @@ shadcn-vue components live in `app/components/ui/` and CAN be customized:
 2. **Don't duplicate** — check if a base component already handles your use case
 3. **Extend, don't rewrite** — wrap shadcn components in domain components if needed
 4. **All base components auto-import** — no manual import statements needed
+5. **No `dir="auto"` on inputs** — never add `dir="auto"` to `<Input>` or `<Textarea>`. The global `<html dir>` (set by `@nuxtjs/i18n`) handles text direction automatically
+6. **Table alignment must use `text-start`** — `<TableHead>` and `<TableCell>` must use `text-start` (not `text-right` or `text-left`) so alignment auto-adapts to RTL (Arabic → right) and LTR (English → left)
+7. **Dropdown/Select hover uses primary color** — hover/focus state on `DropdownMenuItem`, `SelectItem`, and similar must use `focus:bg-primary/10 focus:text-primary`. Never use `focus:bg-accent` (green) for interactive items
+8. **Never use physical positioning (`right-*`, `left-*`, `text-left`, `text-right`)** — always use logical properties: `end-*`, `start-*`, `text-start`, `text-end`. These auto-adapt to RTL (Arabic) and LTR (English). Applies to all components including Dialog close buttons, icon positioning, etc.
+9. **Phone/LTR inputs: set `dir="ltr"` on the wrapper `<div>`, not the `<Input>`** — when a field must be LTR (e.g. phone numbers), put `dir="ltr"` on the parent `<div class="relative">` so that both the icon (`start-3`) and the input padding (`ps-9`) resolve in the same direction
+10. **Never use physical padding/margin (`pr-*`, `pl-*`, `mr-*`, `ml-*`)** — always use logical equivalents: `pe-*`, `ps-*`, `me-*`, `ms-*`. This applies to all components including dropdown items, select items, labels, etc.
+11. **Zod validation messages must use i18n** — never hardcode validation messages like `{ message: 'Required' }`. Use `t()` from `useI18n()` and wrap the schema in `computed()` so messages react to locale changes: `computed(() => toTypedSchema(z.object({ field: z.string().min(1, { message: t('errors.requiredFields') }) })))`

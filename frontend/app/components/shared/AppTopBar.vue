@@ -41,7 +41,7 @@ defineProps<{
 </script>
 
 <template>
-    <header class="flex h-14 items-center justify-between border-b border-border bg-background px-4">
+    <header class="flex h-14 items-center justify-between border-b border-border/60 dark:border-border/30 bg-background px-4">
         <!-- Left: sidebar toggle (mobile) + clinic name -->
         <div class="flex items-center gap-3">
             <button type="button"
@@ -83,9 +83,9 @@ defineProps<{
                     enter-to-class="scale-100 opacity-100" leave-active-class="transition duration-75 ease-in"
                     leave-from-class="scale-100 opacity-100" leave-to-class="scale-95 opacity-0">
                     <div v-if="showMenu"
-                        class="absolute inset-e-0 top-full z-50 mt-1 w-48 rounded-lg border border-border bg-popover py-1 shadow-md dark:shadow-none"
+                        class="absolute inset-e-0 top-full z-50 mt-1 w-48 rounded-lg border border-border/50 dark:border-border/20 bg-popover py-1 shadow-md dark:shadow-xl"
                         role="menu">
-                        <div class="border-b border-border px-3 py-2">
+                        <div class="border-b border-border/50 dark:border-border/20 px-3 py-2">
                             <p class="text-sm font-medium text-foreground">{{ user?.name }}</p>
                             <p class="text-xs text-muted-foreground">{{ user?.email }}</p>
                         </div>

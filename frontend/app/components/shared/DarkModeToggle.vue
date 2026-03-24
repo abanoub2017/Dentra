@@ -1,21 +1,11 @@
 <script setup lang="ts">
-const isDark = ref(false);
-
-onMounted(() => {
-    isDark.value = document.documentElement.classList.contains('dark');
-});
-
-function toggle() {
-    isDark.value = !isDark.value;
-    document.documentElement.classList.toggle('dark', isDark.value);
-    localStorage.setItem('dentra_theme', isDark.value ? 'dark' : 'light');
-}
+const { isDark, toggleDark } = useDarkMode();
 </script>
 
 <template>
     <button type="button"
         class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-        :aria-label="isDark ? $t('settings.light') : $t('settings.dark')" @click="toggle">
+        :aria-label="isDark ? $t('settings.light') : $t('settings.dark')" @click="toggleDark()">
         <!-- Sun icon (shown in dark mode) -->
         <svg v-if="isDark" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

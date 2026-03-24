@@ -95,3 +95,9 @@ Every reusable component must:
 3. ❌ Use `document` or `window` without `onMounted` or `<ClientOnly>`
 4. ❌ Hardcode colors, spacing, or text
 5. ❌ Create "god components" that do everything — split by responsibility
+6. ❌ Use `dir="auto"` on `<Input>` or `<Textarea>` — the `<html dir>` attribute (set by i18n) handles directionality globally
+7. ❌ Use hardcoded `text-right` or `text-left` for alignment — use `text-start` / `text-end` which auto-adapt to RTL/LTR
+8. ❌ Use physical positioning like `right-*` or `left-*` — use logical `end-*` / `start-*` instead (e.g. close buttons, icons)
+9. ❌ Put `dir="ltr"` on the `<Input>` for phone fields — put it on the parent wrapper `<div>` so icon and padding both resolve consistently
+10. ❌ Use physical padding/margin (`pr-*`, `pl-*`, `mr-*`, `ml-*`) — use logical `pe-*`, `ps-*`, `me-*`, `ms-*` instead
+11. ❌ Hardcode Zod validation messages in English — always use `t()` from `useI18n()` and wrap the schema in `computed()` for reactivity

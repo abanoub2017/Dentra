@@ -25,7 +25,7 @@ const columns: ColumnDef<Patient>[] = [
             const patient = row.original;
             return h('div', { class: 'flex items-center gap-3' }, [
                 h('div', {
-                    class: 'flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary ring-1 ring-primary/20',
+                    class: 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary',
                 }, getInitials(patient.fullName)),
                 h('span', { class: 'font-medium text-foreground' }, patient.fullName),
             ]);

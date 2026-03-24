@@ -31,6 +31,9 @@ function toggleCollapse() {
 
 function isActive(path: string) {
     const lp = localePath(path);
+    if (path === '/dashboard') {
+        return route.path === lp;
+    }
     return route.path === lp || route.path.startsWith(lp + '/');
 }
 
@@ -38,10 +41,11 @@ defineExpose({ collapsed, toggleCollapse });
 </script>
 
 <template>
-    <aside class="flex h-full flex-col border-e border-sidebar-border bg-sidebar transition-all duration-200"
+    <aside
+        class="flex h-full flex-col border-e border-sidebar-border/60 dark:border-sidebar-border/30 bg-sidebar transition-all duration-200"
         :class="collapsed ? 'w-16' : 'w-64'">
         <!-- Logo area -->
-        <div class="flex h-14 items-center border-b border-sidebar-border px-4">
+        <div class="flex h-14 items-center border-b border-sidebar-border/60 dark:border-sidebar-border/30 px-4">
             <NuxtLink :to="localePath('/dashboard')" class="flex items-center gap-2">
                 <span class="text-xl font-bold text-sidebar-primary">D</span>
                 <span v-if="!collapsed" class="text-lg font-bold text-sidebar-foreground">
@@ -100,7 +104,7 @@ defineExpose({ collapsed, toggleCollapse });
         </nav>
 
         <!-- Collapse toggle -->
-        <div class="border-t border-sidebar-border p-2">
+        <div class="border-t border-sidebar-border/60 dark:border-sidebar-border/30 p-2">
             <button type="button"
                 class="flex w-full cursor-pointer items-center justify-center rounded-md px-3 py-2 text-sm text-sidebar-foreground transition-colors hover:bg-sidebar-accent"
                 :aria-label="collapsed ? 'Expand sidebar' : 'Collapse sidebar'" :aria-expanded="!collapsed"

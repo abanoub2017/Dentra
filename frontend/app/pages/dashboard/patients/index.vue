@@ -118,34 +118,32 @@ const filterTabs = computed(() => [
         </div>
 
         <!-- Search & Filter Bar -->
-        <Card class="p-4">
-            <div class="flex flex-col sm:flex-row gap-4">
-                <!-- Search with clear -->
-                <div class="relative flex-1">
-                    <Search class="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                    <Input v-model="search" :placeholder="t('patients.search')" class="ps-9 pe-9" dir="auto" />
-                    <button v-if="search" type="button"
-                        class="absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                        @click="clearSearch">
-                        <X class="h-4 w-4" />
-                    </button>
-                </div>
-
-                <!-- Filter tabs -->
-                <div class="flex gap-1.5 p-1 rounded-lg bg-muted/50">
-                    <button v-for="tab in filterTabs" :key="tab.key" type="button"
-                        class="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-md transition-all cursor-pointer"
-                        :class="[
-                            statusFilter === tab.key
-                                ? 'bg-card text-foreground shadow-sm'
-                                : 'text-muted-foreground hover:text-foreground',
-                        ]" @click="statusFilter = tab.key">
-                        <component :is="tab.icon" class="h-3.5 w-3.5" />
-                        {{ tab.label }}
-                    </button>
-                </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+            <!-- Search -->
+            <div class="relative flex-1">
+                <Search class="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <Input v-model="search" :placeholder="t('patients.search')" class="ps-9 pe-9" />
+                <button v-if="search" type="button"
+                    class="absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                    @click="clearSearch">
+                    <X class="h-4 w-4" />
+                </button>
             </div>
-        </Card>
+
+            <!-- Filter tabs -->
+            <div class="flex gap-1 p-1 rounded-lg bg-muted/50 dark:bg-muted/30">
+                <button v-for="tab in filterTabs" :key="tab.key" type="button"
+                    class="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-md transition-all cursor-pointer"
+                    :class="[
+                        statusFilter === tab.key
+                            ? 'bg-card text-foreground shadow-sm dark:bg-background'
+                            : 'text-muted-foreground hover:text-foreground',
+                    ]" @click="statusFilter = tab.key">
+                    <component :is="tab.icon" class="h-3.5 w-3.5" />
+                    {{ tab.label }}
+                </button>
+            </div>
+        </div>
 
         <!-- Loading State -->
         <div v-if="loading" class="flex flex-col items-center justify-center gap-3 py-16">
